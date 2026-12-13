@@ -1,0 +1,26 @@
+# Versions are selected as one set that targets Android 5.0 (API 21).
+# Verify before release:
+#   ./gradlew :app:checkDebugAarMetadata   fails if any dependency declares a minSdk above the app's minSdk
+#   ./gradlew :app:lintDebug               flags calls to platform APIs newer than API 21
+[versions]
+agp = "8.7.3"                  # build tool only; does not limit the app's minSdk
+kotlin = "2.0.21"              # includes the Compose compiler plugin
+composeBom = "2024.12.01"      # pins Compose UI and Material 3 together
+activityCompose = "1.9.3"
+lifecycle = "2.8.7"
+coroutines = "1.9.0"           # core only; avoids the Android-specific artifact
+junit = "4.13.2"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

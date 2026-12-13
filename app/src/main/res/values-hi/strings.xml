@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_logo_description">ऐप लोगो</string>
+    <string name="customize">अनुकूलित करें</string>
+    <string name="section_theme">थीम</string>
+    <string name="section_operator_color">ऑपरेटर का रंग</string>
+    <string name="section_equals_color">बराबर (=) का रंग</string>
+    <string name="section_button_shape">बटन का आकार</string>
+    <string name="section_button_font">बटन का फ़ॉन्ट</string>
+    <string name="section_language">भाषा</string>
+    <string name="button_height">बटन की ऊँचाई: %1$d dp</string>
+    <string name="button_text_size">बटन का टेक्स्ट आकार: %1$d sp</string>
+    <string name="copyright">VOIDCALC · कॉपीराइट © Hs</string>
+    <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="shape_rounded">गोल कोने</string>
+    <string name="shape_pill">पिल</string>
+    <string name="shape_square">चौकोर</string>
+    <string name="font_system">सिस्टम</string>
+    <string name="font_mono">मोनो</string>
+    <string name="font_serif">सेरिफ़</string>
+    <string name="error_empty">कोई गणना दर्ज करें</string>
+    <string name="error_too_long">गणना बहुत लंबी है</string>
+    <string name="error_syntax">गणना जाँचें</string>
+    <string name="error_divide_by_zero">शून्य से भाग नहीं दिया जा सकता</string>
+    <string name="error_domain">परिणाम परिभाषित नहीं है</string>
+    <string name="error_overflow">संख्या बहुत बड़ी है</string>
+</resources>

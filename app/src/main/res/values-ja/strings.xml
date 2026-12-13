@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_logo_description">アプリのロゴ</string>
+    <string name="customize">カスタマイズ</string>
+    <string name="section_theme">テーマ</string>
+    <string name="section_operator_color">演算子の色</string>
+    <string name="section_equals_color">イコールの色</string>
+    <string name="section_button_shape">ボタンの形</string>
+    <string name="section_button_font">ボタンのフォント</string>
+    <string name="section_language">言語</string>
+    <string name="button_height">ボタンの高さ: %1$d dp</string>
+    <string name="button_text_size">ボタンの文字サイズ: %1$d sp</string>
+    <string name="copyright">VOIDCALC · Copyright © Hs</string>
+    <string name="language_system">システムの設定</string>
+    <string name="shape_rounded">角丸</string>
+    <string name="shape_pill">カプセル</string>
+    <string name="shape_square">四角</string>
+    <string name="font_system">システム</string>
+    <string name="font_mono">等幅</string>
+    <string name="font_serif">セリフ</string>
+    <string name="error_empty">計算式を入力してください</string>
+    <string name="error_too_long">計算式が長すぎます</string>
+    <string name="error_syntax">計算式を確認してください</string>
+    <string name="error_divide_by_zero">0で割ることはできません</string>
+    <string name="error_domain">結果が定義されていません</string>
+    <string name="error_overflow">数値が大きすぎます</string>
+</resources>

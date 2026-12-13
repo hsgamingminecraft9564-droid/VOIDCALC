@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">VOIDCALC</string>
+    <string name="app_logo_description">App logo</string>
+    <string name="customize">Customize</string>
+    <string name="section_theme">Theme</string>
+    <string name="section_operator_color">Operator color</string>
+    <string name="section_equals_color">Equals color</string>
+    <string name="section_button_shape">Button shape</string>
+    <string name="section_button_font">Button font</string>
+    <string name="section_language">Language</string>
+    <string name="button_height">Button height: %1$d dp</string>
+    <string name="button_text_size">Button text: %1$d sp</string>
+    <string name="copyright">VOIDCALC · Copyright © Hs</string>
+    <string name="language_system">System default</string>
+    <string name="shape_rounded">Rounded</string>
+    <string name="shape_pill">Pill</string>
+    <string name="shape_square">Square</string>
+    <string name="font_system">System</string>
+    <string name="font_mono">Mono</string>
+    <string name="font_serif">Serif</string>
+    <string name="error_empty">Enter a calculation</string>
+    <string name="error_too_long">Calculation is too long</string>
+    <string name="error_syntax">Check the calculation</string>
+    <string name="error_divide_by_zero">Cannot divide by zero</string>
+    <string name="error_domain">Result is undefined</string>
+    <string name="error_overflow">Number is too large</string>
+</resources>
