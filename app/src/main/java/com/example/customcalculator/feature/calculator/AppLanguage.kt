@@ -11,4 +11,8 @@ enum class AppLanguage(val tag: String?, val label: String) {
     NEPALI("ne", "नेपाली");
 
     val locale: Locale? get() = tag?.let { Locale.forLanguageTag(it) }
+
+    companion object {
+        fun fromTag(tag: String?): AppLanguage = AppLanguage.entries.firstOrNull { it.tag == tag } ?: SYSTEM
+    }
 }

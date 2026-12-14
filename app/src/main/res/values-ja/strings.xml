@@ -24,4 +24,20 @@
     <string name="error_divide_by_zero">0で割ることはできません</string>
     <string name="error_domain">結果が定義されていません</string>
     <string name="error_overflow">数値が大きすぎます</string>
+    <string name="tab_calculator">電卓</string>
+    <string name="tab_history">履歴</string>
+    <string name="tab_memory">メモリ</string>
+    <string name="tab_settings">設定</string>
+    <string name="history_empty">まだ計算履歴はありません</string>
+    <string name="history_clear">履歴を消去</string>
+    <string name="background_title">背景</string>
+    <string name="background_choose">壁紙を選ぶ</string>
+    <string name="background_remove">壁紙を削除</string>
+    <string name="sound_title">サウンドと振動</string>
+    <string name="sound_key">キーの音</string>
+    <string name="sound_result">結果の音</string>
+    <string name="sound_vibration">振動</string>
+    <string name="sound_style">キーの音の種類</string>
+    <string name="sound_preview">試聴</string>
+    <string name="sound_volume">音量: %1$d%%</string>
 </resources>

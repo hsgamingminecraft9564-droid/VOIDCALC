@@ -12,8 +12,20 @@ android {
         applicationId = "com.example.customcalculator"
         minSdk = 21          // Android 5.0 Lollipop, per the compatibility specification
         targetSdk = 35       // check the current Google Play target requirement before release
-        versionCode = 1
-        versionName = "0.1.0"
+        // Each GitHub build gets a higher version number, so Android accepts it as an update.
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+    }
+
+    // One fixed signing key for every build, so each new APK installs over the previous one and keeps its data.
+    // The key sits in the private repository. Replace it before publishing on a store.
+    signingConfigs {
+        create("fixed") {
+            storeFile = file("keystore/voidcalc-personal.jks")
+            storePassword = "voidcalc-personal"
+            keyAlias = "voidcalc"
+            keyPassword = "voidcalc-personal"
+        }
     }
 
     // store: the public edition. Contains only fonts cleared for public distribution.
@@ -30,8 +42,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("fixed")
         }
     }
 

@@ -3,6 +3,9 @@ name: Build personal APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +30,17 @@ jobs:
       - name: Build the personal debug APK
         run: ./gradlew :app:assemblePersonalDebug
 
-      - name: Upload the APK
+      - name: Publish the APK as a direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=app/build/outputs/apk/personal/debug/app-personal-debug.apk
+          gh release view latest >/dev/null 2>&1 || gh release create latest \
+            --title "VOIDCALC personal build" \
+            --notes "Latest personal APK. Download app-personal-debug.apk and install it over the previous version."
+          gh release upload latest "$APK" --clobber
+
+      - name: Upload the APK as a build artifact
         uses: actions/upload-artifact@v4
         with:
           name: VOIDCALC-personal-debug

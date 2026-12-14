@@ -24,4 +24,20 @@
     <string name="error_divide_by_zero">शून्य से भाग नहीं दिया जा सकता</string>
     <string name="error_domain">परिणाम परिभाषित नहीं है</string>
     <string name="error_overflow">संख्या बहुत बड़ी है</string>
+    <string name="tab_calculator">कैलकुलेटर</string>
+    <string name="tab_history">इतिहास</string>
+    <string name="tab_memory">मेमोरी</string>
+    <string name="tab_settings">सेटिंग्स</string>
+    <string name="history_empty">अभी तक कोई गणना नहीं</string>
+    <string name="history_clear">इतिहास साफ़ करें</string>
+    <string name="background_title">पृष्ठभूमि</string>
+    <string name="background_choose">वॉलपेपर चुनें</string>
+    <string name="background_remove">वॉलपेपर हटाएँ</string>
+    <string name="sound_title">ध्वनि और कंपन</string>
+    <string name="sound_key">कुंजी की ध्वनि</string>
+    <string name="sound_result">परिणाम की ध्वनि</string>
+    <string name="sound_vibration">कंपन</string>
+    <string name="sound_style">कुंजी ध्वनि का प्रकार</string>
+    <string name="sound_preview">सुनें</string>
+    <string name="sound_volume">आवाज़: %1$d%%</string>
 </resources>

@@ -30,14 +30,24 @@ data class CalculatorTheme(
 
 object CalculatorThemes {
     val all: List<CalculatorTheme> = listOf(
-        CalculatorTheme("void", "Void", background = 0xFF1B1036L, backgroundBottom = 0xFF07040FL, display = 0x14FFFFFFL,
-            key = 0xFF1E1832L, functionKey = 0xFF2C2547L, operatorKey = 0xFFF97316L, equalsKey = 0xFF8B5CF6L, text = 0xFFFFFFFFL),
-        CalculatorTheme("lilac", "Lilac", background = 0xFFF8F5FFL, backgroundBottom = 0xFFE8DEFAL, display = 0x66FFFFFFL,
-            key = 0xFFFFFFFFL, functionKey = 0xFFEDE7F8L, operatorKey = 0xFFF97316L, equalsKey = 0xFF7C3AEDL, text = 0xFF1E1B2EL),
-        CalculatorTheme("midnight", "Midnight", background = 0xFF0B0F19L, backgroundBottom = 0xFF0B0F19L, display = 0xFF111827L,
-            key = 0xFF1F2937L, functionKey = 0xFF374151L, operatorKey = 0xFFF59E0BL, equalsKey = 0xFF3B82F6L, text = 0xFFF9FAFBL,
-            shape = KeyShape.PILL),
+        theme("void", "Void", 0xFF1B1036L, 0xFF07040FL, 0x14FFFFFFL, 0xFF1E1832L, 0xFF2C2547L, 0xFFF97316L, 0xFF8B5CF6L, 0xFFFFFFFFL),
+        theme("lilac", "Lilac", 0xFFF8F5FFL, 0xFFE8DEFAL, 0x66FFFFFFL, 0xFFFFFFFFL, 0xFFEDE7F8L, 0xFFF97316L, 0xFF7C3AEDL, 0xFF1E1B2EL),
+        theme("midnight", "Midnight", 0xFF0B0F19L, 0xFF0B0F19L, 0xFF111827L, 0xFF1F2937L, 0xFF374151L, 0xFFF59E0BL, 0xFF3B82F6L, 0xFFF9FAFBL, KeyShape.PILL),
+        theme("ocean", "Ocean", 0xFF082F49L, 0xFF041A2BL, 0x14FFFFFFL, 0xFF0C4A6EL, 0xFF075985L, 0xFF38BDF8L, 0xFF0EA5E9L, 0xFFE0F2FEL),
+        theme("forest", "Forest", 0xFF14291DL, 0xFF07120CL, 0x14FFFFFFL, 0xFF1F3D2BL, 0xFF2A5239L, 0xFF4ADE80L, 0xFF22C55EL, 0xFFECFDF5L),
+        theme("sunset", "Sunset", 0xFF3B0F2EL, 0xFF170616L, 0x14FFFFFFL, 0xFF4A1538L, 0xFF5E1D47L, 0xFFFB7185L, 0xFFF43F5EL, 0xFFFFF1F2L),
+        theme("aurora", "Aurora", 0xFF062A2AL, 0xFF02100FL, 0x14FFFFFFL, 0xFF0F3D3DL, 0xFF145353L, 0xFF2DD4BFL, 0xFFA78BFAL, 0xFFECFEFFL),
+        theme("slate", "Slate", 0xFF1E293BL, 0xFF0F172AL, 0x14FFFFFFL, 0xFF334155L, 0xFF475569L, 0xFF94A3B8L, 0xFF0EA5E9L, 0xFFF1F5F9L),
+        theme("ember", "Ember", 0xFF1C0A00L, 0xFF0A0400L, 0x14FFFFFFL, 0xFF2B1505L, 0xFF3F1F08L, 0xFFEA580CL, 0xFFFACC15L, 0xFFFFF7EDL),
+        theme("mono", "Mono", 0xFF111111L, 0xFF000000L, 0xFF1A1A1AL, 0xFF262626L, 0xFF3A3A3AL, 0xFFFFFFFFL, 0xFF9CA3AFL, 0xFFF5F5F5L, KeyShape.SQUARE),
+        theme("rose", "Rose", 0xFFFFF1F5L, 0xFFFCE7F3L, 0x66FFFFFFL, 0xFFFFFFFFL, 0xFFFCE4ECL, 0xFFEC4899L, 0xFFBE185DL, 0xFF3F1D2EL),
+        theme("mint", "Mint", 0xFFECFDF5L, 0xFFD1FAE5L, 0x66FFFFFFL, 0xFFFFFFFFL, 0xFFE6F7EFL, 0xFF10B981L, 0xFF059669L, 0xFF064E3BL),
     )
 
     val accents: List<Long> = listOf(0xFFF97316L, 0xFFF59E0BL, 0xFF8B5CF6L, 0xFF7C3AEDL, 0xFF3B82F6L, 0xFF16A34AL, 0xFFDB2777L, 0xFFDC2626L)
 }
+
+private fun theme(
+    id: String, name: String, background: Long, backgroundBottom: Long, display: Long, key: Long,
+    functionKey: Long, operatorKey: Long, equalsKey: Long, text: Long, shape: KeyShape = KeyShape.ROUNDED,
+) = CalculatorTheme(id, name, background, backgroundBottom, display, key, functionKey, operatorKey, equalsKey, text, shape)

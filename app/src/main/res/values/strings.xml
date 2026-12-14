@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name" translatable="false">VOIDCALC</string>
     <string name="app_logo_description">App logo</string>
@@ -25,4 +25,20 @@
     <string name="error_divide_by_zero">Cannot divide by zero</string>
     <string name="error_domain">Result is undefined</string>
     <string name="error_overflow">Number is too large</string>
+    <string name="tab_calculator">Calculator</string>
+    <string name="tab_history">History</string>
+    <string name="tab_memory">Memory</string>
+    <string name="tab_settings">Settings</string>
+    <string name="history_empty">No calculations yet</string>
+    <string name="history_clear">Clear history</string>
+    <string name="background_title">Background</string>
+    <string name="background_choose">Choose wallpaper</string>
+    <string name="background_remove">Remove wallpaper</string>
+    <string name="sound_title">Sound and haptic</string>
+    <string name="sound_key">Key sound</string>
+    <string name="sound_result">Result sound</string>
+    <string name="sound_vibration">Vibration</string>
+    <string name="sound_style">Key sound style</string>
+    <string name="sound_preview">Preview</string>
+    <string name="sound_volume">Volume: %1$d%%</string>
 </resources>
