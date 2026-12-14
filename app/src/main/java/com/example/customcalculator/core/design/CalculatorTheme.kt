@@ -19,6 +19,8 @@ data class CalculatorTheme(
     val keyFontId: String = "system",
     val keyFontSp: Int = 26,
     val keyHeightDp: Int = 64,
+    val glass: Boolean = false,
+    val wallpaperId: String? = null,
 ) {
     /** An empty list means the theme is valid and safe to apply or save. */
     fun validationErrors(): List<String> = buildList {
@@ -42,6 +44,12 @@ object CalculatorThemes {
         theme("mono", "Mono", 0xFF111111L, 0xFF000000L, 0xFF1A1A1AL, 0xFF262626L, 0xFF3A3A3AL, 0xFFFFFFFFL, 0xFF9CA3AFL, 0xFFF5F5F5L, KeyShape.SQUARE),
         theme("rose", "Rose", 0xFFFFF1F5L, 0xFFFCE7F3L, 0x66FFFFFFL, 0xFFFFFFFFL, 0xFFFCE4ECL, 0xFFEC4899L, 0xFFBE185DL, 0xFF3F1D2EL),
         theme("mint", "Mint", 0xFFECFDF5L, 0xFFD1FAE5L, 0x66FFFFFFL, 0xFFFFFFFFL, 0xFFE6F7EFL, 0xFF10B981L, 0xFF059669L, 0xFF064E3BL),
+        theme("night_glass", "Night Glass", 0xFF120A24L, 0xFF05030AL, 0x14FFFFFFL, 0xFF211A36L, 0xFF30264AL, 0xFFF97316L, 0xFF8B5CF6L, 0xFFFFFFFFL,
+            glass = true, wallpaperId = "night_steps"),
+        theme("forest_glass", "Forest Glass", 0xFF0B1A12L, 0xFF030805L, 0x14FFFFFFL, 0xFF1E3A2AL, 0xFF2B4D39L, 0xFF4ADE80L, 0xFF22C55EL, 0xFFFFFFFFL,
+            glass = true, wallpaperId = "redwood"),
+        theme("mountain_glass", "Mountain Glass", 0xFF0E1420L, 0xFF05070CL, 0x14FFFFFFL, 0xFF1D2A3DL, 0xFF2A3B55L, 0xFF60A5FAL, 0xFF3B82F6L, 0xFFFFFFFFL,
+            glass = true, wallpaperId = "mountain"),
     )
 
     val accents: List<Long> = listOf(0xFFF97316L, 0xFFF59E0BL, 0xFF8B5CF6L, 0xFF7C3AEDL, 0xFF3B82F6L, 0xFF16A34AL, 0xFFDB2777L, 0xFFDC2626L)
@@ -50,4 +58,8 @@ object CalculatorThemes {
 private fun theme(
     id: String, name: String, background: Long, backgroundBottom: Long, display: Long, key: Long,
     functionKey: Long, operatorKey: Long, equalsKey: Long, text: Long, shape: KeyShape = KeyShape.ROUNDED,
-) = CalculatorTheme(id, name, background, backgroundBottom, display, key, functionKey, operatorKey, equalsKey, text, shape)
+    glass: Boolean = false, wallpaperId: String? = null,
+) = CalculatorTheme(
+    id, name, background, backgroundBottom, display, key, functionKey, operatorKey, equalsKey, text, shape,
+    glass = glass, wallpaperId = wallpaperId,
+)

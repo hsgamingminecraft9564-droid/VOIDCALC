@@ -40,4 +40,7 @@
     <string name="sound_style">कुञ्जीको ध्वनिको प्रकार</string>
     <string name="sound_preview">सुन्नुहोस्</string>
     <string name="sound_volume">आवाज: %1$d%%</string>
+    <string name="glass_buttons">ग्लास बटन</string>
+    <string name="preview_title">पूर्वावलोकन</string>
+    <string name="section_buttons">बटनहरू</string>
 </resources>

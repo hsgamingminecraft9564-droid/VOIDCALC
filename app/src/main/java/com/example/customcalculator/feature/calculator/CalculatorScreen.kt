@@ -146,8 +146,10 @@ private fun Header(theme: CalculatorTheme, onSettings: () -> Unit) {
 
 @Composable
 private fun CalculatorPage(state: CalcUiState, theme: CalculatorTheme, onKey: (String) -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Display(state, theme, onKey)
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Display(state, theme, onKey)
+        }
         Keypad(theme, onKey)
     }
 }
@@ -158,7 +160,7 @@ private fun Display(state: CalcUiState, theme: CalculatorTheme, onKey: (String) 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 190.dp)
+            .fillMaxSize()
             .clip(RoundedCornerShape(24.dp))
             .background(Color(theme.display))
             .padding(18.dp),
@@ -227,7 +229,11 @@ private fun Key(code: String, theme: CalculatorTheme, modifier: Modifier, onClic
         code in FUNCTION_KEYS -> Color(theme.functionKey)
         else -> Color(theme.key)
     }
-    val brush = if (isOperator) Brush.verticalGradient(listOf(lerp(fill, Color.White, 0.18f), fill)) else SolidColor(fill)
+    val brush: Brush = when {
+        theme.glass -> Brush.verticalGradient(listOf(fill.copy(alpha = 0.55f), fill.copy(alpha = 0.22f)))
+        isOperator -> Brush.verticalGradient(listOf(lerp(fill, Color.White, 0.18f), fill))
+        else -> SolidColor(fill)
+    }
     val ink = if (isOperator) onColor(fill) else Color(theme.text)
     // Decorative fonts draw ÷ and × as other shapes, so operators always use the system font.
     val family = if (isOperator) FontFamily.Default else fontFamilyFor(theme.keyFontId)
@@ -237,7 +243,9 @@ private fun Key(code: String, theme: CalculatorTheme, modifier: Modifier, onClic
         KeyShape.SQUARE -> RoundedCornerShape(4.dp)
     }
     Box(
-        modifier = modifier.height(theme.keyHeightDp.dp).clip(shape).background(brush).clickable(onClick = onClick),
+        modifier = modifier.height(theme.keyHeightDp.dp).clip(shape).background(brush)
+            .then(if (theme.glass) Modifier.border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.06f))), shape) else Modifier)
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -354,7 +362,6 @@ private fun NavItem(label: String, selected: Boolean, theme: CalculatorTheme, on
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CustomiseSheet(
     theme: CalculatorTheme,
@@ -370,88 +377,93 @@ private fun CustomiseSheet(
     onPreview: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 32.dp).verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Text(stringResource(R.string.customize), style = MaterialTheme.typography.titleLarge)
-            Section(stringResource(R.string.section_theme)) {
-                CalculatorThemes.all.forEach { t ->
-                    FilterChip(selected = t.id == theme.id, onClick = { onChange(t) }, label = { Text(t.name) })
-                }
-            }
-            SwatchRow(stringResource(R.string.section_operator_color), theme.operatorKey) { onChange(theme.copy(operatorKey = it)) }
-            SwatchRow(stringResource(R.string.section_equals_color), theme.equalsKey) { onChange(theme.copy(equalsKey = it)) }
-            Section(stringResource(R.string.section_button_shape)) {
-                KeyShape.entries.forEach { s ->
-                    FilterChip(selected = theme.shape == s, onClick = { onChange(theme.copy(shape = s)) }, label = { Text(shapeLabel(s)) })
-                }
-            }
-            Section(stringResource(R.string.section_button_font)) {
-                fontOptions().forEach { f ->
-                    FilterChip(
-                        selected = theme.keyFontId == f.id,
-                        onClick = { onChange(theme.copy(keyFontId = f.id)) },
-                        label = { Text(fontLabel(f)) },
-                    )
-                }
-            }
-            Section(stringResource(R.string.background_title)) {
-                FilterChip(selected = background is Wallpaper.Picked, onClick = onPickBackground, label = { Text(stringResource(R.string.background_choose)) })
-                if (background != null) {
-                    FilterChip(selected = false, onClick = onRemoveBackground, label = { Text(stringResource(R.string.background_remove)) })
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+    val accent = Color(theme.equalsKey)
+    MaterialTheme(
+        colorScheme = darkColorScheme(primary = accent, onPrimary = onColor(accent), background = Color.Black, surface = SettingsCardColor),
+    ) {
+        ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Color.Black) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 28.dp).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                wallpaperOptions().forEach { w ->
-                    WallpaperThumb(w, selected = (background as? Wallpaper.BuiltIn)?.resId == w.resId, theme = theme) {
-                        onBuiltInWallpaper(w.resId)
+                Text(stringResource(R.string.customize), color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                LivePreview(theme)
+                SettingsCard(stringResource(R.string.section_theme)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        CalculatorThemes.all.filter { availableTheme(it) }.forEach { t ->
+                            ThemeTile(t, selected = t.id == theme.id) { onChange(t) }
+                        }
                     }
                 }
-            }
-            Section(stringResource(R.string.section_language)) {
-                AppLanguage.entries.forEach { l ->
-                    FilterChip(
-                        selected = language == l,
-                        onClick = { onLanguage(l) },
-                        label = { Text(if (l.tag == null) stringResource(R.string.language_system) else l.label) },
-                    )
+                SettingsCard(stringResource(R.string.background_title)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        wallpaperOptions().forEach { w ->
+                            WallpaperThumb(w, selected = (background as? Wallpaper.BuiltIn)?.resId == w.resId, theme = theme) {
+                                onBuiltInWallpaper(w.resId)
+                            }
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = background is Wallpaper.Picked, onClick = onPickBackground, label = { Text(stringResource(R.string.background_choose)) })
+                        if (background != null) {
+                            FilterChip(selected = false, onClick = onRemoveBackground, label = { Text(stringResource(R.string.background_remove)) })
+                        }
+                    }
                 }
-            }
-            Section(stringResource(R.string.sound_title)) {
-                FilterChip(selected = sound.keySound, onClick = { onSound(sound.copy(keySound = !sound.keySound)) }, label = { Text(stringResource(R.string.sound_key)) })
-                FilterChip(selected = sound.resultSound, onClick = { onSound(sound.copy(resultSound = !sound.resultSound)) }, label = { Text(stringResource(R.string.sound_result)) })
-                FilterChip(selected = sound.vibration, onClick = { onSound(sound.copy(vibration = !sound.vibration)) }, label = { Text(stringResource(R.string.sound_vibration)) })
-            }
-            Section(stringResource(R.string.sound_style)) {
-                KeySound.entries.forEach { k ->
-                    FilterChip(selected = sound.keyStyle == k, onClick = { onSound(sound.copy(keyStyle = k)) }, label = { Text(k.label) })
+                SettingsCard(stringResource(R.string.section_buttons)) {
+                    SettingRow(stringResource(R.string.glass_buttons), theme.glass) { onChange(theme.copy(glass = it)) }
+                    Section(stringResource(R.string.section_button_shape)) {
+                        KeyShape.entries.forEach { s ->
+                            FilterChip(selected = theme.shape == s, onClick = { onChange(theme.copy(shape = s)) }, label = { Text(shapeLabel(s)) })
+                        }
+                    }
+                    Section(stringResource(R.string.section_button_font)) {
+                        fontOptions().forEach { f ->
+                            FilterChip(selected = theme.keyFontId == f.id, onClick = { onChange(theme.copy(keyFontId = f.id)) }, label = { Text(fontLabel(f)) })
+                        }
+                    }
+                    SwatchRow(stringResource(R.string.section_operator_color), theme.operatorKey) { onChange(theme.copy(operatorKey = it)) }
+                    SwatchRow(stringResource(R.string.section_equals_color), theme.equalsKey) { onChange(theme.copy(equalsKey = it)) }
+                    Text(stringResource(R.string.button_height, theme.keyHeightDp), color = Color.White)
+                    Slider(value = theme.keyHeightDp.toFloat(), onValueChange = { onChange(theme.copy(keyHeightDp = it.toInt())) }, valueRange = 40f..96f)
+                    Text(stringResource(R.string.button_text_size, theme.keyFontSp), color = Color.White)
+                    Slider(value = theme.keyFontSp.toFloat(), onValueChange = { onChange(theme.copy(keyFontSp = it.toInt())) }, valueRange = 12f..40f)
                 }
-                FilterChip(selected = false, onClick = onPreview, label = { Text(stringResource(R.string.sound_preview)) })
+                SettingsCard(stringResource(R.string.sound_title)) {
+                    SettingRow(stringResource(R.string.sound_key), sound.keySound) { onSound(sound.copy(keySound = it)) }
+                    SettingRow(stringResource(R.string.sound_result), sound.resultSound) { onSound(sound.copy(resultSound = it)) }
+                    SettingRow(stringResource(R.string.sound_vibration), sound.vibration) { onSound(sound.copy(vibration = it)) }
+                    Section(stringResource(R.string.sound_style)) {
+                        KeySound.entries.forEach { k ->
+                            FilterChip(selected = sound.keyStyle == k, onClick = { onSound(sound.copy(keyStyle = k)) }, label = { Text(k.label) })
+                        }
+                        FilterChip(selected = false, onClick = onPreview, label = { Text(stringResource(R.string.sound_preview)) })
+                    }
+                    Text(stringResource(R.string.sound_volume, sound.volume), color = Color.White)
+                    Slider(value = sound.volume.toFloat(), onValueChange = { onSound(sound.copy(volume = it.toInt())) }, valueRange = 0f..100f)
+                }
+                SettingsCard(stringResource(R.string.section_language)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        AppLanguage.entries.forEach { l ->
+                            FilterChip(
+                                selected = language == l,
+                                onClick = { onLanguage(l) },
+                                label = { Text(if (l.tag == null) stringResource(R.string.language_system) else l.label) },
+                            )
+                        }
+                    }
+                }
+                Text(stringResource(R.string.copyright), style = MaterialTheme.typography.bodySmall, color = Color(0xFF9CA3AF))
             }
-            Text(stringResource(R.string.sound_volume, sound.volume))
-            Slider(value = sound.volume.toFloat(), onValueChange = { onSound(sound.copy(volume = it.toInt())) }, valueRange = 0f..100f)
-            Text(stringResource(R.string.button_height, theme.keyHeightDp))
-            Slider(
-                value = theme.keyHeightDp.toFloat(),
-                onValueChange = { onChange(theme.copy(keyHeightDp = it.toInt())) },
-                valueRange = 40f..96f,
-            )
-            Text(stringResource(R.string.button_text_size, theme.keyFontSp))
-            Slider(
-                value = theme.keyFontSp.toFloat(),
-                onValueChange = { onChange(theme.copy(keyFontSp = it.toInt())) },
-                valueRange = 12f..40f,
-            )
-            Text(
-                stringResource(R.string.copyright),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
@@ -571,3 +583,72 @@ private fun groupDigits(value: String): String {
 }
 
 private fun onColor(background: Color): Color = if (background.luminance() > 0.5f) Color.Black else Color.White
+
+private val SettingsCardColor = Color(0xFF111113)
+
+private fun availableTheme(t: CalculatorTheme): Boolean =
+    t.wallpaperId == null || wallpaperOptions().any { it.id == t.wallpaperId }
+
+@Composable
+private fun SettingsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(SettingsCardColor).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(title.uppercase(), color = Color(0xFF9CA3AF), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        content()
+    }
+}
+
+@Composable
+private fun SettingRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, color = Color.White, fontSize = 15.sp)
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+@Composable
+private fun ThemeTile(t: CalculatorTheme, selected: Boolean, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val option = wallpaperOptions().firstOrNull { it.id == t.wallpaperId }
+    val picture by produceState<ImageBitmap?>(initialValue = null, option) {
+        value = if (option == null) null else withContext(Dispatchers.IO) { decodeResource(context, option.resId, 4) }
+    }
+    Box(
+        modifier = Modifier
+            .size(width = 104.dp, height = 68.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(Brush.verticalGradient(listOf(Color(t.background), Color(t.backgroundBottom))))
+            .clickable(onClick = onClick)
+            .then(if (selected) Modifier.border(2.dp, Color(t.equalsKey), RoundedCornerShape(14.dp)) else Modifier),
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        picture?.let { Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.25f)))
+        Text(t.name, color = Color.White, fontSize = 12.sp, modifier = Modifier.padding(8.dp))
+    }
+}
+
+/** Shows the keys as they will look, so every change can be seen before leaving the sheet. */
+@Composable
+private fun LivePreview(theme: CalculatorTheme) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(Brush.verticalGradient(listOf(Color(theme.background), Color(theme.backgroundBottom))))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalAlignment = Alignment.End,
+    ) {
+        Text(stringResource(R.string.preview_title), color = Color(theme.text).copy(alpha = 0.5f), fontSize = 12.sp)
+        Text("(9×8)+5", color = Color(theme.text).copy(alpha = 0.55f), fontSize = 16.sp)
+        Text("77", color = Color(theme.text), fontSize = 40.sp, fontWeight = FontWeight.Light)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Key("7", theme, Modifier.weight(1f)) {}
+            Key("×", theme, Modifier.weight(1f)) {}
+            Key("=", theme, Modifier.weight(1f)) {}
+        }
+    }
+}

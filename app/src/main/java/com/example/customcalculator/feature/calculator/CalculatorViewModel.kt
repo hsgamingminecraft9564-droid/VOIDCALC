@@ -114,7 +114,14 @@ class CalculatorViewModel : ViewModel() {
     fun removeBackground() { _background.value = null }
 
     fun updateTheme(theme: CalculatorTheme) {
-        if (theme.validationErrors().isEmpty()) _theme.value = theme
+        if (theme.validationErrors().isEmpty()) {
+            if (theme.id != _theme.value.id) {
+                theme.wallpaperId?.let { id ->
+                    wallpaperOptions().firstOrNull { it.id == id }?.let { _background.value = Wallpaper.BuiltIn(it.resId) }
+                }
+            }
+            _theme.value = theme
+        }
     }
 
     fun setLanguage(choice: AppLanguage) { _language.value = choice }

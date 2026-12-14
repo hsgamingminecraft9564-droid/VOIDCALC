@@ -41,4 +41,7 @@
     <string name="sound_style">Key sound style</string>
     <string name="sound_preview">Preview</string>
     <string name="sound_volume">Volume: %1$d%%</string>
+    <string name="glass_buttons">Glass buttons</string>
+    <string name="preview_title">Preview</string>
+    <string name="section_buttons">Buttons</string>
 </resources>
