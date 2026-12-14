@@ -362,6 +362,7 @@ private fun NavItem(label: String, selected: Boolean, theme: CalculatorTheme, on
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CustomiseSheet(
     theme: CalculatorTheme,
