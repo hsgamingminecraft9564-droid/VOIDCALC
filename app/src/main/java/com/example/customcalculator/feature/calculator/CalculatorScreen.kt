@@ -98,6 +98,7 @@ fun CalculatorScreen(vm: CalculatorViewModel = viewModel()) {
                     CalcTab.CALCULATOR -> CalculatorPage(state, theme, onKey = { key -> feedback.keyPressed(sound); vm.onKey(key) })
                     CalcTab.HISTORY -> HistoryPage(history, theme, onReuse = vm::reuse, onClear = vm::clearHistory)
                     CalcTab.MEMORY -> MemoryPage(memory, theme, onAction = vm::memoryKey)
+                    CalcTab.AI -> AiMathPage(theme, language)
                 }
             }
             BottomNav(tab, theme, onTab = vm::setTab, onSettings = { showCustomise = true })
@@ -345,6 +346,7 @@ private fun BottomNav(tab: CalcTab, theme: CalculatorTheme, onTab: (CalcTab) -> 
         NavItem(stringResource(R.string.tab_calculator), tab == CalcTab.CALCULATOR, theme) { onTab(CalcTab.CALCULATOR) }
         NavItem(stringResource(R.string.tab_history), tab == CalcTab.HISTORY, theme) { onTab(CalcTab.HISTORY) }
         NavItem(stringResource(R.string.tab_memory), tab == CalcTab.MEMORY, theme) { onTab(CalcTab.MEMORY) }
+        NavItem(stringResource(R.string.tab_ai), tab == CalcTab.AI, theme) { onTab(CalcTab.AI) }
         NavItem(stringResource(R.string.tab_settings), false, theme, onSettings)
     }
 }
@@ -559,7 +561,7 @@ private fun fontLabel(option: FontOption): String = when (option.id) {
 }
 
 @Composable
-private fun errorText(error: CalcError): String = stringResource(
+internal fun errorText(error: CalcError): String = stringResource(
     when (error) {
         CalcError.EMPTY -> R.string.error_empty
         CalcError.TOO_LONG -> R.string.error_too_long

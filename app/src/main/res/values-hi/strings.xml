@@ -43,4 +43,43 @@
     <string name="glass_buttons">ग्लास बटन</string>
     <string name="preview_title">पूर्वावलोकन</string>
     <string name="section_buttons">बटन</string>
+    <string name="tab_ai">AI गणित</string>
+    <string name="ai_hint">सवाल लिखें, जैसे 2x + 3 = 7</string>
+    <string name="ai_solve">हल करें</string>
+    <string name="ai_steps">चरण</string>
+    <string name="ai_result">उत्तर</string>
+    <string name="ai_empty">पहले सवाल लिखें</string>
+    <string name="ai_unknown">मैं गणना, 15 percent of 80 जैसे प्रतिशत, और 2x + 3 = 7 जैसे रैखिक समीकरण हल कर सकता हूँ।</string>
+    <string name="ai_no_solution">इस समीकरण का कोई एक हल नहीं है।</string>
+    <string name="ai_note">इंटरनेट के बिना फ़ोन पर चलता है। हर चरण सटीक गणना है।</string>
+    <string name="ai_source_local">फ़ोन पर</string>
+    <string name="ai_source_remote">AI का उत्तर</string>
+    <string name="ai_warning_remote">AI के उत्तर गलत हो सकते हैं। ज़रूरी काम की जाँच करें।</string>
+    <string name="ai_busy">AI से पूछा जा रहा है…</string>
+    <string name="ai_server_failed">AI सर्वर उत्तर नहीं दे सका (%1$s)।</string>
+    <string name="ai_token_title">सर्वर टोकन</string>
+    <string name="ai_token_field">सर्वर टोकन चिपकाएँ</string>
+    <string name="ai_token_save">सहेजें</string>
+    <string name="ai_token_saved">टोकन इस फ़ोन पर सहेजा गया।</string>
+    <string name="ai_token_hint">AI से पूछने के लिए नीचे सर्वर टोकन डालें।</string>
+    <string name="ai_personality">व्यक्तित्व</string>
+    <string name="personality_friendly">दोस्ताना</string>
+    <string name="personality_professional">पेशेवर</string>
+    <string name="personality_casual">सहज</string>
+    <string name="ai_photo">फोटो</string>
+    <string name="ai_photo_failed">फोटो पढ़ नहीं सका। कोई साफ़, छोटा फोटो आज़माएँ।</string>
+    <string name="ai_factcheck">उत्तर ऑनलाइन जाँचें</string>
+    <string name="check_supported">ऑनलाइन स्रोतों से मेल खाता है</string>
+    <string name="check_contradicted">ऑनलाइन स्रोतों से अलग है। दोबारा जाँचें।</string>
+    <string name="check_unclear">इसे ऑनलाइन पुष्टि नहीं कर सका</string>
+    <string name="check_not_found">कोई मेल खाता ऑनलाइन स्रोत नहीं मिला</string>
+    <string name="ai_wrong">यह उत्तर गलत था</string>
+    <string name="ai_wrong_saved">सेव हो गया। अगली बार इस विषय को ज़्यादा ध्यान से समझाऊँगा।</string>
+    <string name="weak_title">इन विषयों का अभ्यास करें</string>
+    <string name="daily_title">आज का प्रश्न</string>
+    <string name="daily_loading">आज का प्रश्न लोड हो रहा है…</string>
+    <string name="daily_failed">आज का प्रश्न लोड नहीं हो सका।</string>
+    <string name="daily_need_token">रोज़ का प्रश्न पाने के लिए नीचे सर्वर टोकन जोड़ें।</string>
+    <string name="daily_correct">सही!</string>
+    <string name="daily_wrong">ठीक नहीं। उत्तर है %1$s।</string>
 </resources>

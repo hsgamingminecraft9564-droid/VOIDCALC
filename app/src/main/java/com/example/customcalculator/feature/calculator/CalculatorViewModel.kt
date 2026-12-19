@@ -1,18 +1,27 @@
 package com.example.customcalculator.feature.calculator
 
+import android.app.Application
+import android.content.Intent
 import android.net.Uri
-import androidx.lifecycle.ViewModel
+import android.os.Handler
+import android.os.Looper
+import androidx.lifecycle.AndroidViewModel
 import com.example.customcalculator.core.design.CalculatorTheme
 import com.example.customcalculator.core.design.CalculatorThemes
 import com.example.customcalculator.core.math.CalcEngine
 import com.example.customcalculator.core.math.EvalResult
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.math.BigDecimal
+
+sealed interface Wallpaper {
+    data class Picked(val uri: Uri) : Wallpaper
+    data class BuiltIn(val resId: Int) : Wallpaper
+}
 
 data class CalcUiState(
     val expression: String = "",
@@ -21,48 +30,49 @@ data class CalcUiState(
     val justEvaluated: Boolean = false,
 )
 
-sealed interface Wallpaper {
-    data class Picked(val uri: Uri) : Wallpaper
-    data class BuiltIn(val resId: Int) : Wallpaper
-}
-
 data class HistoryItem(val expression: String, val result: String)
 
-enum class CalcTab { CALCULATOR, HISTORY, MEMORY }
+enum class CalcTab { CALCULATOR, HISTORY, MEMORY, AI }
 
 private val OPERATORS = setOf("+", "−", "×", "÷")
 private val TRAILING_NUMBER = Regex("(\\d+\\.?\\d*|\\.\\d+)$")
 private const val HISTORY_LIMIT = 50
 
-class CalculatorViewModel : ViewModel() {
-    private val _state = MutableStateFlow(CalcUiState())
+class CalculatorViewModel(application: Application) : AndroidViewModel(application) {
+    private val store = AppStore(application)
+    private val saved: SavedState = store.load()
+
+    private val _state = MutableStateFlow(
+        if (saved.justEvaluated && saved.result.isNotEmpty()) {
+            CalcUiState(expression = saved.expression, result = saved.result, justEvaluated = true)
+        } else {
+            CalcUiState(expression = saved.expression).withPreview()
+        }
+    )
     val state: StateFlow<CalcUiState> = _state.asStateFlow()
 
-    private val _theme = MutableStateFlow(CalculatorThemes.all.first())
+    private val _theme = MutableStateFlow(saved.theme)
     val theme: StateFlow<CalculatorTheme> = _theme.asStateFlow()
 
-    private val _language = MutableStateFlow(AppLanguage.SYSTEM)
+    private val _language = MutableStateFlow(saved.language)
     val language: StateFlow<AppLanguage> = _language.asStateFlow()
 
-    private val _tab = MutableStateFlow(CalcTab.CALCULATOR)
+    private val _tab = MutableStateFlow(runCatching { CalcTab.valueOf(saved.tab) }.getOrDefault(CalcTab.CALCULATOR))
     val tab: StateFlow<CalcTab> = _tab.asStateFlow()
 
-    private val _history = MutableStateFlow<List<HistoryItem>>(emptyList())
+    private val _history = MutableStateFlow(saved.history)
     val history: StateFlow<List<HistoryItem>> = _history.asStateFlow()
 
-    private val _memory = MutableStateFlow(BigDecimal.ZERO)
+    private val _memory = MutableStateFlow(saved.memory)
     val memory: StateFlow<BigDecimal> = _memory.asStateFlow()
 
-    private val _background = MutableStateFlow<Wallpaper?>(null)
+    private val _background = MutableStateFlow(saved.background)
     val background: StateFlow<Wallpaper?> = _background.asStateFlow()
 
-    private val _sound = MutableStateFlow(SoundSettings())
+    private val _sound = MutableStateFlow(saved.sound)
     val sound: StateFlow<SoundSettings> = _sound.asStateFlow()
 
-    fun updateSound(settings: SoundSettings) { _sound.value = settings }
-
     private val _results = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    /** Fires once each time a calculation succeeds, so the result sound plays once. */
     val results: SharedFlow<Unit> = _results.asSharedFlow()
 
     fun onKey(key: String) {
@@ -76,12 +86,13 @@ class CalculatorViewModel : ViewModel() {
             else -> {
                 val base = when {
                     !s.justEvaluated -> s.expression
-                    key in OPERATORS -> s.result   // continue from the last result
-                    else -> ""                     // a digit starts a new calculation
+                    key in OPERATORS -> s.result
+                    else -> ""
                 }
                 CalcUiState(expression = base + key).withPreview()
             }
         }
+        persist()
     }
 
     /** MC, MR, M+ and M− from the Memory tab. */
@@ -95,23 +106,48 @@ class CalculatorViewModel : ViewModel() {
             "M+" -> currentValue()?.let { _memory.value = _memory.value.add(it) }
             "M−" -> currentValue()?.let { _memory.value = _memory.value.subtract(it) }
         }
+        persist()
     }
 
-    fun setTab(tab: CalcTab) { _tab.value = tab }
+    fun setTab(tab: CalcTab) {
+        _tab.value = tab
+        persist()
+    }
 
     /** Puts a past calculation back on the calculator, ready to edit or repeat. */
     fun reuse(item: HistoryItem) {
         _tab.value = CalcTab.CALCULATOR
         _state.value = CalcUiState(expression = item.expression).withPreview()
+        persist()
     }
 
-    fun clearHistory() { _history.value = emptyList() }
+    fun clearHistory() {
+        _history.value = emptyList()
+        persist()
+    }
 
-    fun setBackground(uri: Uri) { _background.value = Wallpaper.Picked(uri) }
+    fun setBackground(uri: Uri) {
+        runCatching {
+            getApplication<Application>().contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        _background.value = Wallpaper.Picked(uri)
+        persist()
+    }
 
-    fun setBuiltInWallpaper(resId: Int) { _background.value = Wallpaper.BuiltIn(resId) }
+    fun setBuiltInWallpaper(resId: Int) {
+        _background.value = Wallpaper.BuiltIn(resId)
+        persist()
+    }
 
-    fun removeBackground() { _background.value = null }
+    fun removeBackground() {
+        _background.value = null
+        persist()
+    }
+
+    fun updateSound(settings: SoundSettings) {
+        _sound.value = settings
+        persist()
+    }
 
     fun updateTheme(theme: CalculatorTheme) {
         if (theme.validationErrors().isEmpty()) {
@@ -121,10 +157,51 @@ class CalculatorViewModel : ViewModel() {
                 }
             }
             _theme.value = theme
+            persist()
         }
     }
 
-    fun setLanguage(choice: AppLanguage) { _language.value = choice }
+    fun setLanguage(choice: AppLanguage) {
+        _language.value = choice
+        persist()
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val saveNow = Runnable { writeNow() }
+
+    /** Waits briefly so a fast run of key presses causes one write instead of one per key. */
+    private fun persist() {
+        handler.removeCallbacks(saveNow)
+        handler.postDelayed(saveNow, 400)
+    }
+
+    /** Writes immediately. Called when the app is left, so nothing is lost if the system closes it. */
+    fun flush() {
+        handler.removeCallbacks(saveNow)
+        writeNow()
+    }
+
+    override fun onCleared() {
+        flush()
+        super.onCleared()
+    }
+
+    private fun writeNow() {
+        store.save(
+            SavedState(
+                theme = _theme.value,
+                language = _language.value,
+                sound = _sound.value,
+                background = _background.value,
+                history = _history.value,
+                memory = _memory.value,
+                expression = _state.value.expression,
+                result = _state.value.result,
+                justEvaluated = _state.value.justEvaluated,
+                tab = _tab.value.name,
+            )
+        )
+    }
 
     private fun currentValue(): BigDecimal? = _state.value.result.toBigDecimalOrNull()
 

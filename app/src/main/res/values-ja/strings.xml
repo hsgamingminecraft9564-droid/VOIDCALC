@@ -43,4 +43,23 @@
     <string name="glass_buttons">ガラス調のボタン</string>
     <string name="preview_title">プレビュー</string>
     <string name="section_buttons">ボタン</string>
+    <string name="tab_ai">AI数学</string>
+    <string name="ai_hint">質問を入力 例: 2x + 3 = 7</string>
+    <string name="ai_solve">解く</string>
+    <string name="ai_steps">手順</string>
+    <string name="ai_result">答え</string>
+    <string name="ai_empty">まず質問を入力してください</string>
+    <string name="ai_unknown">計算、「15 percent of 80」のような割合、「2x + 3 = 7」のような一次方程式を解けます。</string>
+    <string name="ai_no_solution">この方程式には唯一の解がありません。</string>
+    <string name="ai_note">インターネットなしで端末内で動作します。すべての手順は正確な計算です。</string>
+    <string name="ai_source_local">端末内で計算</string>
+    <string name="ai_source_remote">AIの回答</string>
+    <string name="ai_warning_remote">AIの回答は誤りを含むことがあります。重要な内容は確認してください。</string>
+    <string name="ai_busy">AIに聞いています…</string>
+    <string name="ai_server_failed">AIサーバーが回答できませんでした（%1$s）。</string>
+    <string name="ai_token_title">サーバートークン</string>
+    <string name="ai_token_field">サーバートークンを貼り付け</string>
+    <string name="ai_token_save">保存</string>
+    <string name="ai_token_saved">このスマホにトークンを保存しました。</string>
+    <string name="ai_token_hint">AIに質問するには、下にサーバートークンを入力してください。</string>
 </resources>

@@ -27,10 +27,30 @@ jobs:
       - name: Create the Gradle wrapper
         run: gradle wrapper --gradle-version 8.9
 
+      # Each step below runs even if an earlier one failed, so one run shows the full baseline.
+      - name: Build the store debug APK
+        if: always()
+        run: ./gradlew :app:assembleStoreDebug
+
       - name: Build the personal debug APK
+        id: personal
+        if: always()
         run: ./gradlew :app:assemblePersonalDebug
 
-      - name: Publish the APK as a direct download
+      - name: Run unit tests (store)
+        if: always()
+        run: ./gradlew :app:testStoreDebugUnitTest
+
+      - name: Check dependency API levels (store)
+        if: always()
+        run: ./gradlew :app:checkStoreDebugAarMetadata
+
+      - name: Run lint (store)
+        if: always()
+        run: ./gradlew :app:lintStoreDebug
+
+      - name: Publish the personal APK as a direct download
+        if: steps.personal.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -41,6 +61,7 @@ jobs:
           gh release upload latest "$APK" --clobber
 
       - name: Upload the APK as a build artifact
+        if: steps.personal.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: VOIDCALC-personal-debug

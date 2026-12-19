@@ -43,4 +43,23 @@
     <string name="glass_buttons">ग्लास बटन</string>
     <string name="preview_title">पूर्वावलोकन</string>
     <string name="section_buttons">बटनहरू</string>
+    <string name="tab_ai">AI गणित</string>
+    <string name="ai_hint">प्रश्न लेख्नुहोस्, जस्तै 2x + 3 = 7</string>
+    <string name="ai_solve">हल गर्नुहोस्</string>
+    <string name="ai_steps">चरणहरू</string>
+    <string name="ai_result">उत्तर</string>
+    <string name="ai_empty">पहिले प्रश्न लेख्नुहोस्</string>
+    <string name="ai_unknown">म अंकगणित, 15 percent of 80 जस्ता प्रतिशत, र 2x + 3 = 7 जस्ता रैखिक समीकरण हल गर्न सक्छु।</string>
+    <string name="ai_no_solution">यो समीकरणको एउटा मात्र हल छैन।</string>
+    <string name="ai_note">इन्टरनेटबिना फोनमै चल्छ। हरेक चरण सटीक गणना हो।</string>
+    <string name="ai_source_local">फोनमै</string>
+    <string name="ai_source_remote">AI को उत्तर</string>
+    <string name="ai_warning_remote">AI का उत्तर गलत हुन सक्छ। महत्त्वपूर्ण काम जाँच्नुहोस्।</string>
+    <string name="ai_busy">AI लाई सोधिँदैछ…</string>
+    <string name="ai_server_failed">AI सर्भरले उत्तर दिन सकेन (%1$s)।</string>
+    <string name="ai_token_title">सर्भर टोकन</string>
+    <string name="ai_token_field">सर्भर टोकन टाँस्नुहोस्</string>
+    <string name="ai_token_save">सुरक्षित गर्नुहोस्</string>
+    <string name="ai_token_saved">टोकन यो फोनमा सुरक्षित भयो।</string>
+    <string name="ai_token_hint">AI लाई सोध्न तलमा सर्भर टोकन राख्नुहोस्।</string>
 </resources>

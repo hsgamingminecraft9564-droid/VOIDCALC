@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">VOIDCALC</string>
     <string name="app_logo_description">App logo</string>
     <string name="customize">Customize</string>
@@ -44,4 +44,43 @@
     <string name="glass_buttons">Glass buttons</string>
     <string name="preview_title">Preview</string>
     <string name="section_buttons">Buttons</string>
+    <string name="tab_ai">AI Math</string>
+    <string name="ai_hint">Type a question, e.g. 2x + 3 = 7</string>
+    <string name="ai_solve">Solve</string>
+    <string name="ai_steps">Steps</string>
+    <string name="ai_result">Answer</string>
+    <string name="ai_empty">Type a question first</string>
+    <string name="ai_unknown">I can solve arithmetic, percentages like 15 percent of 80, and linear equations like 2x + 3 = 7.</string>
+    <string name="ai_no_solution">This equation has no single solution.</string>
+    <string name="ai_note">Works on this phone without internet. Every step is exact arithmetic.</string>
+    <string name="ai_source_local">On this phone</string>
+    <string name="ai_source_remote">AI answer</string>
+    <string name="ai_warning_remote">AI answers can be wrong. Check important work.</string>
+    <string name="ai_busy">Asking the AI…</string>
+    <string name="ai_server_failed">The AI server could not answer (%1$s).</string>
+    <string name="ai_token_title">Server token</string>
+    <string name="ai_token_field">Paste server token</string>
+    <string name="ai_token_save">Save</string>
+    <string name="ai_token_saved">Token saved on this phone.</string>
+    <string name="ai_token_hint">Add the server token below to ask the AI.</string>
+    <string name="ai_personality">Personality</string>
+    <string name="personality_friendly">Friendly</string>
+    <string name="personality_professional">Professional</string>
+    <string name="personality_casual">Casual</string>
+    <string name="ai_photo">Photo</string>
+    <string name="ai_photo_failed">Could not read that photo. Try a clearer, smaller one.</string>
+    <string name="ai_factcheck">Check answers online</string>
+    <string name="check_supported">Matches online sources</string>
+    <string name="check_contradicted">Differs from online sources. Double-check this.</string>
+    <string name="check_unclear">Could not confirm this online</string>
+    <string name="check_not_found">No matching online source found</string>
+    <string name="ai_wrong">This answer was wrong</string>
+    <string name="ai_wrong_saved">Saved. I will explain this topic more carefully next time.</string>
+    <string name="weak_title">Practise these topics</string>
+    <string name="daily_title">Question of the day</string>
+    <string name="daily_loading">Loading today\'s question…</string>
+    <string name="daily_failed">Could not load today\'s question.</string>
+    <string name="daily_need_token">Add the server token below to get a daily question.</string>
+    <string name="daily_correct">Correct!</string>
+    <string name="daily_wrong">Not quite. The answer is %1$s.</string>
 </resources>
